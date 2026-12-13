@@ -6,228 +6,525 @@
   <title>CV — Alice Li</title>
   <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-<header class="site-header">
-  <div class="wrap header-flex">
-    <img src="photo_home.jpeg" alt="Alice Li" class="avatar">
-    <div class="header-info">
-      <h1>Li Man Yan</h1>
-      <p class="nickname">Nick name: Alice</p>
-      <p class="role">Computer Science · Data Media Communication — HKBU</p>
-      <div class="contact-row">
-        <span><strong>TEL:</strong> +852 62718514</span>
-        <span><strong>EMAIL:</strong> <a href="mailto:lwxalice741@gmail.com">lwxalice741@gmail.com</a></span>
+  <!-- 顶部阅读进度条 -->
+  <div class="mag-progress" id="magProgress"></div>
+
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Alice <span>Li</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cv.html" class="active">CV</a>
+        <a href="projects.html">Projects</a>
+        <a href="internship.html">Internship</a>
+        <a href="community.html">Community</a>
+        <a href="activities.html">Activities</a>
       </div>
     </div>
-  </div>
-</header>
+  </nav>
 
-<main class="wrap">
-  <!-- education -->
-  <h3 class="cv-section-title">Education</h3>
+  <main class="mag-container">
 
-  <div class="cv-block">
-    <div class="cv-row">
+    <div class="masthead-bar">
+      <span><strong>CURRICULUM VITAE</strong> · ALICE LI</span>
+      <span>COMPUTER SCIENCE · DATA MEDIA COMMUNICATION — HKBU</span>
+      <span>2026</span>
+    </div>
+
+    <!-- Cover Spread -->
+    <header class="cover-spread">
       <div>
-        <p class="cv-title">Bachelor of Science — Hong Kong Baptist University</p>
-        <p class="cv-org">Computer Science · Data Media Communication</p>
+        <div class="cover-issue-tag">CURRICULUM VITAE &amp; PORTFOLIO</div>
+        <h1 class="cover-headline">Li Man Yan</h1>
+        <p class="cover-nickname">Nick name: Alice</p>
+        <p class="cover-role">Computer Science · Data Media Communication — HKBU</p>
+        <div class="cover-actions">
+          <span class="btn-editorial-ghost"><strong>TEL:</strong> +852 62718514</span>
+          <a href="mailto:lwxalice741@gmail.com" class="btn-editorial-ghost"><strong>EMAIL:</strong> lwxalice741@gmail.com</a>
+        </div>
       </div>
-      <div class="cv-date">Sep 2023 – Now</div>
-    </div>
-    <ul>
-      <li>Key Courses: Computer Science · Data Media Communication</li>
-    </ul>
-  </div>
 
-  <!-- skills-->
-  <h3 class="cv-section-title">Skills</h3>
+      <div class="cover-visual-stack">
+        <div class="cover-backdrop-plate"></div>
+        <div class="cover-photo-frame">
+          <img src="photo_home.jpeg" alt="Alice Li">
+        </div>
+        <div class="cover-floating-stamp">
+          <span>HKBU</span>
+          <strong>CS · Data Media</strong>
+        </div>
+      </div>
+    </header>
 
-  <div class="cv-block">
-    <div class="cv-row">
+    <div class="mag-body">
+
+      <aside class="page-ruler" aria-label="CV Sections">
+        <div class="ruler-caption">Contents</div>
+        <nav class="ruler-nav">
+          <a href="#p01-projects" class="ruler-link active" data-target="p01-projects">
+            <span class="ruler-pg">01</span>
+            <span class="ruler-name">Projects</span>
+          </a>
+          <a href="#p02-internship" class="ruler-link" data-target="p02-internship">
+            <span class="ruler-pg">02</span>
+            <span class="ruler-name">Internship</span>
+          </a>
+          <a href="#p03-work" class="ruler-link" data-target="p03-work">
+            <span class="ruler-pg">03</span>
+            <span class="ruler-name">Work Experience</span>
+          </a>
+          <a href="#p04-education" class="ruler-link" data-target="p04-education">
+            <span class="ruler-pg">04</span>
+            <span class="ruler-name">Education</span>
+          </a>
+          <a href="#p05-skills" class="ruler-link" data-target="p05-skills">
+            <span class="ruler-pg">05</span>
+            <span class="ruler-name">Skills</span>
+          </a>
+          <a href="#p06-activities" class="ruler-link" data-target="p06-activities">
+            <span class="ruler-pg">06</span>
+            <span class="ruler-name">Activities</span>
+          </a>
+        </nav>
+      </aside>
+
       <div>
-        <p class="cv-title">Software</p>
+
+        <!-- 01 Projects -->
+        <section id="p01-projects" class="mag-chapter">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">01 · Selected Works</span>
+              <h2 class="chapter-title">Projects</h2>
+            </div>
+            <div class="curator-tabs" role="tablist" aria-label="Filter projects">
+              <button class="curator-btn is-active" data-filter="all">All (5)</button>
+              <button class="curator-btn" data-filter="ml">Machine Learning</button>
+              <button class="curator-btn" data-filter="p2p">Networking</button>
+              <button class="curator-btn" data-filter="web">Full-Stack</button>
+              <button class="curator-btn" data-filter="hack">Hackathon</button>
+              <button class="curator-btn" data-filter="app">App &amp; Media</button>
+            </div>
+          </div>
+
+          <div class="exhibit-grid">
+            <article class="exhibit-card featured" data-cat="ml" data-href="projects.html">
+              <div class="exhibit-art art-sky-1">
+                <div class="exhibit-top-meta">
+                  <span class="exhibit-no">01 · MACHINE LEARNING</span>
+                  <span class="exhibit-date-pill">Feb 2026 – Apr 2026</span>
+                </div>
+                <div>
+                  <div class="exhibit-watermark">Machine Learning · Data Analysis</div>
+                  <div class="art-bars" aria-hidden="true">
+                    <i style="height: 36%"></i>
+                    <i style="height: 58%"></i>
+                    <i style="height: 48%"></i>
+                    <i style="height: 82%"></i>
+                    <i style="height: 96%"></i>
+                    <i style="height: 74%"></i>
+                    <i style="height: 90%"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="exhibit-content">
+                <div>
+                  <h3 class="exhibit-title">Traffic Congestion Prediction &amp; Strategy Analysis</h3>
+                  <p class="exhibit-sub">Machine Learning · Data Analysis</p>
+                  <ul>
+                    <li>Conducted a model comparative test (SVM vs Random Forest) on HK tunnel dataset; Random Forest lifted accuracy by 9% and reached 0.98 recall for high-risk congestion cases.</li>
+                    <li>Used SHAP &amp; T-test (p&lt;0.001) for quantitative attribution; verified structural features outweigh weather/time factors by 10-fold.</li>
+                    <li>Diagnosed performance degradation caused by missing-data noise when integrating LSTM features and documented failure-analysis takeaways.</li>
+                  </ul>
+                </div>
+                <div class="exhibit-footer">
+                  <span><strong>Tools:</strong> Python (Pandas, Scikit-learn, SHAP, T-test)</span>
+                  <span class="exhibit-detail-hint">Details →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02：KidPaint2 -->
+            <article class="exhibit-card" data-cat="p2p" data-href="projects.html">
+              <div class="exhibit-art art-sky-2">
+                <div class="exhibit-top-meta">
+                  <span class="exhibit-no">02 · NETWORKING</span>
+                  <span class="exhibit-date-pill">Oct 2025 – Dec 2025</span>
+                </div>
+                <div class="exhibit-watermark">Peer-to-peer · Networking</div>
+              </div>
+              <div class="exhibit-content">
+                <div>
+                  <h3 class="exhibit-title">KidPaint2 Collaborative Painting App</h3>
+                  <p class="exhibit-sub">Peer-to-peer · Networking</p>
+                  <ul>
+                    <li>Led the development of a peer-to-peer painting application using Java and JavaFX.</li>
+                    <li>Implemented TCP/UDP networking for real-time canvas synchronization and studio discovery.</li>
+                    <li>Designed and coded multiple drawing tools including lasso selection, shape drawing, and a rainbow pen feature.</li>
+                  </ul>
+                </div>
+                <div class="exhibit-footer">
+                  <span><strong>Tools:</strong> Java, JavaFX</span>
+                  <span class="exhibit-detail-hint">Details →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03：Library Management System -->
+            <article class="exhibit-card" data-cat="web" data-href="projects.html">
+              <div class="exhibit-art art-sky-3">
+                <div class="exhibit-top-meta">
+                  <span class="exhibit-no">03 · FULL-STACK</span>
+                  <span class="exhibit-date-pill">Oct 2025 – Dec 2025</span>
+                </div>
+                <div class="exhibit-watermark">Full-stack Web Application</div>
+              </div>
+              <div class="exhibit-content">
+                <div>
+                  <h3 class="exhibit-title">Library Management System with JWT Authentication</h3>
+                  <p class="exhibit-sub">Full-stack Web Application</p>
+                  <ul>
+                    <li>Built a full-stack library website with role-based access control (Admin/User).</li>
+                    <li>Implemented JWT token authentication, book borrowing/returning functionality.</li>
+                    <li>Built an admin panel with pagination, search, and CRUD operations.</li>
+                  </ul>
+                </div>
+                <div class="exhibit-footer">
+                  <span><strong>Tools:</strong> Vue.js, Express.js, MongoDB</span>
+                  <span class="exhibit-detail-hint">Details →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04：BUHack Peer Finder Web App -->
+            <article class="exhibit-card" data-cat="hack" data-href="project_hack.html">
+              <div class="exhibit-art art-sky-4">
+                <div class="exhibit-top-meta">
+                  <span class="exhibit-no">04 · HACKATHON · 7TH PLACE</span>
+                  <span class="exhibit-date-pill">Mar 2026</span>
+                </div>
+                <div class="exhibit-watermark">BUHack · Peer Finder</div>
+              </div>
+              <div class="exhibit-content">
+                <div>
+                  <h3 class="exhibit-title">BUHack — Peer Finder Web App</h3>
+                  <p class="exhibit-sub">Hackathon · Web Application (7th Place)</p>
+                  <ul>
+                    <li>Developed a peer-matching web application during a 3-day hackathon, placing 7th among competing teams.</li>
+                    <li>Implemented user authentication, peer matching workflows, and request posting features.</li>
+                  </ul>
+                </div>
+                <div class="exhibit-footer">
+                  <span><strong>Tools:</strong> Web Development, Authentication, Peer Matching</span>
+                  <span class="exhibit-detail-hint">Details →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05：JOUR4046 -->
+            <article class="exhibit-card" data-cat="app" data-preview="jour4046">
+              <div class="exhibit-art art-sky-5">
+                <div class="exhibit-top-meta">
+                  <span class="exhibit-no">05 · JOUR4046</span>
+                  <span class="exhibit-date-pill">2026</span>
+                </div>
+                <div class="exhibit-watermark">Animal Welfare &amp; Adoption</div>
+              </div>
+              <div class="exhibit-content">
+                <div>
+                  <h3 class="exhibit-title">Animal Welfare &amp; Shelter Adoption Mobile App</h3>
+                  <p class="exhibit-sub">JOUR4046 · Data Media &amp; Mobile App Project</p>
+                  <ul>
+                    <li>Designed a mobile application focused on animal welfare and shelter adoption.</li>
+                    <li>Created shelter-themed visual backgrounds and prepared the opening narrative and live product demonstration.</li>
+                  </ul>
+                </div>
+                <div class="exhibit-footer">
+                  <span><strong>Tools:</strong> Mobile App Design, Visual &amp; Narrative Presentation</span>
+                  <span class="exhibit-detail-hint">Quick Note ↗</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Part2 Internship -->
+        <section id="p02-internship" class="mag-chapter">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">02 · Experience</span>
+              <h2 class="chapter-title">Internship</h2>
+            </div>
+          </div>
+
+          <div class="story-block">
+            <div class="story-aside">
+              <span class="story-date">Mar 2026 – Jul 2026</span>
+            </div>
+            <div class="story-main">
+              <h3>IT &amp; Digital Education Support Intern</h3>
+              <p class="story-org">Christian Alliance S W Chan Memorial College</p>
+              <ul>
+                <li>Supported school-wide STEAM Week (300+ students) by setting up AR glasses, drones, robotic dogs and iPads, and ran the heat transfer printing station for visiting District Council members.</li>
+                <li>Developed and tested an AI tutoring chatbot, redesigning prompt rules and guardrails to guide students step by step instead of giving full code answers.</li>
+                <li>Coordinated STEAM events and outreach, including the GBA AI Cultural Tour (14 award winners), a cross-border Maker Camp, and coding workshops for primary school students.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="story-block">
+            <div class="story-aside">
+              <span class="story-date">Jul 2024 – Aug 2024</span>
+            </div>
+            <div class="story-main">
+              <h3>PMP Summer Internship — Assistant in SPC</h3>
+              <p class="story-org">Hong Kong Police</p>
+              <ul>
+                <li>Assisted in planning and executing three large-scale "Senior Police Call" events, improving community engagement and event success.</li>
+                <li>Recruited over 300 new members (56% increase) during a key exhibition event, significantly expanding community participation.</li>
+                <li>Conducted research and reviews to support public service operations, enhancing teamwork and operational understanding.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Part3 Other Work Experiences -->
+        <section id="p03-work" class="mag-chapter">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">03 · Teaching</span>
+              <h2 class="chapter-title">Other Work Experiences</h2>
+            </div>
+          </div>
+
+          <div class="story-block">
+            <div class="story-aside">
+              <span class="story-date">Sep 2023 – Now</span>
+            </div>
+            <div class="story-main">
+              <h3>Tutor</h3>
+              <p class="story-org">Christian Alliance S W Chan Memorial College</p>
+              <ul>
+                <li>Tutored students in academic subjects, answered inquiries promptly, and reinforced learning progress to boost academic performance.</li>
+                <li>Developed the ability to explain technical concepts and complex problems clearly.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Part4 Education -->
+        <section id="p04-education" class="mag-chapter">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">04 · Academic</span>
+              <h2 class="chapter-title">Education</h2>
+            </div>
+          </div>
+
+          <div class="story-block">
+            <div class="story-aside">
+              <span class="story-date">Sep 2023 – Now</span>
+            </div>
+            <div class="story-main">
+              <h3>Bachelor of Science — Hong Kong Baptist University</h3>
+              <p class="story-org">Computer Science · Data Media Communication</p>
+              <ul>
+                <li>Key Courses: Computer Science · Data Media Communication</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Part5 Skills -->
+        <section id="p05-skills" class="mag-chapter">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">05 · Capabilities</span>
+              <h2 class="chapter-title">Skills</h2>
+            </div>
+          </div>
+
+          <div class="skills-split">
+            <div class="skill-panel">
+              <h3>Software</h3>
+              <div class="cv-tags">
+                <span class="tag">Java</span>
+                <span class="tag">Python</span>
+                <span class="tag">C++</span>
+                <span class="tag">Vue.js</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Bootstrap</span>
+                <span class="tag">HTML</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">Microsoft Office</span>
+              </div>
+            </div>
+
+            <div class="skill-panel">
+              <h3>Language Proficiency</h3>
+              <ul>
+                <li>English — Fluent</li>
+                <li>Cantonese — Native</li>
+                <li>Mandarin — Certificate of Proficiency in Putonghua (Second Class Lower)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Part6 Activities -->
+        <section id="p06-activities" class="mag-chapter">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">06 · Community</span>
+              <h2 class="chapter-title">Activities</h2>
+            </div>
+          </div>
+
+          <div class="story-block">
+            <div class="story-aside">
+              <span class="story-date">Sep 2023 – Aug 2024</span>
+            </div>
+            <div class="story-main">
+              <h3>Dreamer Lab Award (HKBU) — Event General Coordinator</h3>
+              <p class="story-org">Community Events · Digital Literacy</p>
+              <ul>
+                <li>Organized nearly seven community events for approximately 20 elderly participants.</li>
+                <li>Designed and delivered digital literacy workshops, covering social media, hospital apps, and photography.</li>
+                <li>Coordinated meetings and outdoor activities, strengthening project management and intergenerational communication skills.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="story-block">
+            <div class="story-aside">
+              <span class="story-date">Sep 2023 – Aug 2024</span>
+            </div>
+            <div class="story-main">
+              <h3>Mental Health First Aid — Event Planner</h3>
+              <p class="story-org">Served as the university's Mental Health First Aid Captain</p>
+              <ul>
+                <li>Planned and promoted mental health awareness events.</li>
+                <li>Set up on-campus booths to provide students with opportunities to relax, communicate, and decompress.</li>
+                <li>Enhanced skills in event planning, promotion, and team leadership.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="story-block">
+            <div class="story-aside">
+              <span class="story-date">Feb 2025 – Jun 2025</span>
+            </div>
+            <div class="story-main">
+              <h3>Principal Chan Free Tutorial World — Volunteer Teacher</h3>
+              <p class="story-org">Tutoring · Youth Education</p>
+              <ul>
+                <li>Monitored and supported students' learning processes, providing personalized guidance.</li>
+                <li>Enhanced communication and adaptive teaching skills.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <a href="index.html" class="back-link">← Back</a>
+
       </div>
     </div>
-    <div class="cv-tags">
-      <span class="tag">Java</span>
-      <span class="tag">Python</span>
-      <span class="tag">C++</span>
-      <span class="tag">Vue.js</span>
-      <span class="tag">JavaScript</span>
-      <span class="tag">Bootstrap</span>
-      <span class="tag">HTML</span>
-      <span class="tag">MongoDB</span>
-      <span class="tag">MySQL</span>
-      <span class="tag">GitHub</span>
-      <span class="tag">Microsoft Office</span>
+
+  </main>
+
+  <!-- JOUR4046 -->
+  <div class="preview-backdrop" id="jourModal" role="dialog" aria-modal="true" aria-labelledby="jourModalTitle">
+    <div class="preview-modal">
+      <div class="preview-top">
+        <span class="preview-badge">JOUR4046 · PROJECT NOTE</span>
+        <button class="preview-close" id="closeJourModal" aria-label="Close">×</button>
+      </div>
+      <h3 id="jourModalTitle">Animal Welfare &amp; Shelter Adoption Mobile App</h3>
+      <p>Dedicated details page is not created yet — here is a quick summary from the project:</p>
+      <ul>
+        <li>Designed a mobile application focused on animal welfare and shelter adoption.</li>
+        <li>Created shelter-themed visual backgrounds and prepared the opening narrative and live product demonstration.</li>
+      </ul>
+      <div class="preview-actions">
+        <a href="projects.html" class="preview-btn-primary">Go to Projects Page →</a>
+      </div>
     </div>
   </div>
 
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">Language Proficiency</p>
-      </div>
-    </div>
-    <ul>
-      <li>English — Fluent</li>
-      <li>Cantonese — Native</li>
-      <li>Mandarin — Certificate of Proficiency in Putonghua (Second Class Lower)</li>
-    </ul>
-  </div>
+  <script>
+    const progressBar = document.getElementById('magProgress');
+    const chapters = Array.from(document.querySelectorAll('.mag-chapter'));
+    const rulerLinks = Array.from(document.querySelectorAll('.ruler-link'));
 
-  <!-- internship -->
-  <h3 class="cv-section-title">Internship</h3>
+    function updateScrollState() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + '%';
 
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">IT &amp; Digital Education Support Intern</p>
-        <p class="cv-org">Christian Alliance S W Chan Memorial College</p>
-      </div>
-      <div class="cv-date">Mar 2026 – Jul 2026</div>
-    </div>
-    <ul>
-      <li>Supported school-wide STEAM Week (300+ students) by setting up AR glasses, drones, robotic dogs and iPads, and ran the heat transfer printing station for visiting District Council members.</li>
-      <li>Developed and tested an AI tutoring chatbot, redesigning prompt rules and guardrails to guide students step by step instead of giving full code answers.</li>
-      <li>Coordinated STEAM events and outreach, including the GBA AI Cultural Tour (14 award winners), a cross-border Maker Camp, and coding workshops for primary school students.</li>
-    </ul>
-  </div>
+      const isAtBottom = (window.innerHeight + scrollTop) >= (document.documentElement.scrollHeight - 24);
+      let activeId = chapters[0].id;
 
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">PMP Summer Internship — Assistant in SPC</p>
-        <p class="cv-org">Hong Kong Police</p>
-      </div>
-      <div class="cv-date">Jul 2024 – Aug 2024</div>
-    </div>
-    <ul>
-      <li>Assisted in planning and executing three large-scale "Senior Police Call" events, improving community engagement and event success.</li>
-      <li>Recruited over 300 new members (56% increase) during a key exhibition event, significantly expanding community participation.</li>
-      <li>Conducted research and reviews to support public service operations, enhancing teamwork and operational understanding.</li>
-    </ul>
-  </div>
+      if (isAtBottom) {
+        activeId = chapters[chapters.length - 1].id;
+      } else {
+        const triggerLine = scrollTop + 180;
+        for (const ch of chapters) {
+          if (ch.offsetTop <= triggerLine) {
+            activeId = ch.id;
+          }
+        }
+      }
 
-  <!-- other work experiences -->
-  <h3 class="cv-section-title">Other Work Experiences</h3>
+      rulerLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.target === activeId);
+      });
+    }
 
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">Tutor</p>
-        <p class="cv-org">Christian Alliance S W Chan Memorial College</p>
-      </div>
-      <div class="cv-date">Sep 2023 – Now</div>
-    </div>
-    <ul>
-      <li>Tutored students in academic subjects, answered inquiries promptly, and reinforced learning progress to boost academic performance.</li>
-      <li>Developed the ability to explain technical concepts and complex problems clearly.</li>
-    </ul>
-  </div>
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    updateScrollState();
 
-  <!-- projects-->
-  <h3 class="cv-section-title">Projects</h3>
+    const filterBtns = document.querySelectorAll('.curator-btn');
+    const exhibitCards = document.querySelectorAll('.exhibit-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const filter = btn.dataset.filter;
+        exhibitCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.cat === filter;
+          card.classList.toggle('is-hidden', !match);
+        });
+        updateScrollState();
+      });
+    });
 
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">Traffic Congestion Prediction &amp; Strategy Analysis</p>
-        <p class="cv-org">Machine Learning · Data Analysis</p>
-      </div>
-      <div class="cv-date">Feb 2026 – Apr 2026</div>
-    </div>
-    <ul>
-      <li>Conducted a model comparative test (SVM vs Random Forest) on HK tunnel dataset; Random Forest lifted accuracy by 9% and reached 0.98 recall for high-risk congestion cases.</li>
-      <li>Used SHAP &amp; T-test (p&lt;0.001) for quantitative attribution; verified structural features outweigh weather/time factors by 10-fold.</li>
-      <li>Diagnosed performance degradation caused by missing-data noise when integrating LSTM features and documented failure-analysis takeaways.</li>
-    </ul>
-    <p class="tools"><strong>Tools:</strong> Python (Pandas, Scikit-learn, SHAP, T-test)</p>
-  </div>
+    const jourModal = document.getElementById('jourModal');
+    const closeJourModal = document.getElementById('closeJourModal');
 
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">KidPaint2 Collaborative Painting App</p>
-        <p class="cv-org">Peer-to-peer · Networking</p>
-      </div>
-      <div class="cv-date">Oct 2025 – Dec 2025</div>
-    </div>
-    <ul>
-      <li>Led the development of a peer-to-peer painting application using Java and JavaFX.</li>
-      <li>Implemented TCP/UDP networking for real-time canvas synchronization and studio discovery.</li>
-      <li>Designed and coded multiple drawing tools including lasso selection, shape drawing, and a rainbow pen feature.</li>
-    </ul>
-    <p class="tools"><strong>Tools:</strong> Java, JavaFX</p>
-  </div>
+    exhibitCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        if (card.dataset.preview === 'jour4046') {
+          jourModal.classList.add('is-open');
+          return;
+        }
+        const url = card.dataset.href;
+        if (url) {
+          window.location.href = url;
+        }
+      });
+    });
 
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">Library Management System with JWT Authentication</p>
-        <p class="cv-org">Full-stack Web Application</p>
-      </div>
-      <div class="cv-date">Oct 2025 – Dec 2025</div>
-    </div>
-    <ul>
-      <li>Built a full-stack library website with role-based access control (Admin/User).</li>
-      <li>Implemented JWT token authentication, book borrowing/returning functionality.</li>
-      <li>Built an admin panel with pagination, search, and CRUD operations.</li>
-    </ul>
-    <p class="tools"><strong>Tools:</strong> Vue.js, Express.js, MongoDB</p>
-  </div>
-
-  <!-- activities-->
-  <h3 class="cv-section-title">Activities</h3>
-
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">Dreamer Lab Award (HKBU) — Event General Coordinator</p>
-        <p class="cv-org">Community Events · Digital Literacy</p>
-      </div>
-      <div class="cv-date">Sep 2023 – Aug 2024</div>
-    </div>
-    <ul>
-      <li>Organized nearly seven community events for approximately 20 elderly participants.</li>
-      <li>Designed and delivered digital literacy workshops, covering social media, hospital apps, and photography.</li>
-      <li>Coordinated meetings and outdoor activities, strengthening project management and intergenerational communication skills.</li>
-    </ul>
-  </div>
-
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">Mental Health First Aid — Event Planner</p>
-        <p class="cv-org">Served as the university's Mental Health First Aid Captain</p>
-      </div>
-      <div class="cv-date">Sep 2023 – Aug 2024</div>
-    </div>
-    <ul>
-      <li>Planned and promoted mental health awareness events.</li>
-      <li>Set up on-campus booths to provide students with opportunities to relax, communicate, and decompress.</li>
-      <li>Enhanced skills in event planning, promotion, and team leadership.</li>
-    </ul>
-  </div>
-
-  <div class="cv-block">
-    <div class="cv-row">
-      <div>
-        <p class="cv-title">Principal Chan Free Tutorial World — Volunteer Teacher</p>
-        <p class="cv-org">Tutoring · Youth Education</p>
-      </div>
-      <div class="cv-date">Feb 2025 – Jun 2025</div>
-    </div>
-    <ul>
-      <li>Monitored and supported students' learning processes, providing personalized guidance.</li>
-      <li>Enhanced communication and adaptive teaching skills.</li>
-    </ul>
-  </div>
-
-  <a href="index.html" class="back-link">← Back</a>
-</main>
+    closeJourModal.addEventListener('click', () => jourModal.classList.remove('is-open'));
+    jourModal.addEventListener('click', (e) => {
+      if (e.target === jourModal) jourModal.classList.remove('is-open');
+    });
+  </script>
 
 </body>
 </html>
