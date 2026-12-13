@@ -1,74 +1,777 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alice Li — Home</title>
-  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+  <title>Alice Li — Portfolio &amp; CV</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* 3D Arc Stage */
+    .featured-3d-section {
+      --stage-bg: #C5E8F5;
+      --u: min(calc(100vw / 1440), calc(100vh / 900));
+      position: relative;
+      margin-top: 44px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--stage-bg);
+      border: 1px solid var(--line);
+      min-height: 620px;
+      height: calc(780 * var(--u));
+      max-height: 820px;
+    }
+
+    .stage-reveal {
+      position: absolute;
+      inset: 0;
+      background: var(--rv, transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stage-rings {
+      position: absolute;
+      left: 50%;
+      top: 43%;
+      width: calc(1900 * var(--u));
+      height: calc(1900 * var(--u));
+      transform: translate(-50%, -50%);
+      background: repeating-radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.24) 0,
+        rgba(255, 255, 255, 0.04) calc(38 * var(--u)),
+        rgba(255, 255, 255, 0.24) calc(76 * var(--u))
+      );
+      -webkit-mask-image: radial-gradient(circle, #000 0 22%, rgba(0, 0, 0, 0.55) 36%, transparent 54%);
+      mask-image: radial-gradient(circle, #000 0 22%, rgba(0, 0, 0, 0.55) 36%, transparent 54%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stage-top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 32px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .stage-kicker {
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.75);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .stage-top-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .stage-top-links a {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.8);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .stage-top-links a:hover {
+      background: #ffffff;
+      color: var(--sky-deep);
+      text-decoration: none;
+    }
+
+    /* 3D WebGL Canvas inside Stage */
+    #projGl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .stage-hit-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .stage-hit-layer.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    /* Outline Number on Right */
+    .stage-count {
+      position: absolute;
+      right: max(24px, calc(36 * var(--u)));
+      bottom: max(56px, calc(82 * var(--u)));
+      z-index: 3;
+      font-family: "Archivo Black", sans-serif;
+      font-size: calc(168 * var(--u));
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Center Next Button */
+    .stage-next-btn {
+      position: absolute;
+      left: 50%;
+      bottom: max(116px, calc(162 * var(--u)));
+      transform: translateX(-50%);
+      z-index: 25;
+      width: max(42px, calc(50 * var(--u)));
+      height: max(42px, calc(50 * var(--u)));
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 8px 22px rgba(34, 48, 62, 0.14);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+    .stage-next-btn:hover {
+      transform: translateX(-50%) scale(1.08);
+    }
+    .stage-next-btn:active {
+      transform: translateX(-50%) scale(0.94);
+    }
+
+    /* Bottom Title & Direct Detail Link */
+    .stage-bottom-meta {
+      position: absolute;
+      left: 50%;
+      bottom: max(20px, calc(26 * var(--u)));
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      width: 92%;
+    }
+    .stage-kind-pill {
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--sky-deep);
+    }
+    .stage-project-title {
+      margin: 0;
+      font-family: "Archivo Black", "Space Grotesk", sans-serif;
+      font-size: clamp(28px, calc(58 * var(--u)), 64px);
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .stage-project-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .stage-project-title a:hover {
+      color: var(--sky-deep);
+    }
+    .stage-sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .stage-detail-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff !important;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: 0.2s;
+    }
+    .stage-detail-cta:hover {
+      background: var(--sky-deep);
+    }
+
+    /* Autoplay Control */
+    .stage-auto-btn {
+      position: absolute;
+      right: max(24px, calc(36 * var(--u)));
+      bottom: max(26px, calc(34 * var(--u)));
+      z-index: 25;
+      background: transparent;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .stage-auto-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .featured-3d-section {
+        height: 540px;
+        border-radius: 20px;
+      }
+      .stage-count {
+        font-size: 88px;
+        bottom: 72px;
+      }
+      .stage-auto-btn {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<!-- common header -->
-<header class="site-header">
-  <div class="wrap header-flex">
-    <img src="photo_home.jpeg" alt="Alice Li" class="avatar">
-    <div class="header-info">
-      <h1>Li Man Yan</h1>
-      <p class="nickname">Nick name: Alice</p>
-      <p class="role">Computer Science · Data Media Communication — HKBU</p>
-      <div class="contact-row">
-        <span><strong>TEL:</strong> +852 62718514</span>
-        <span><strong>EMAIL:</strong> <a href="mailto:lwxalice741@gmail.com">lwxalice741@gmail.com</a></span>
+  <div class="mag-progress" id="magProgress"></div>
+
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Alice <span>Li</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="cv.html">CV</a>
+        <a href="projects.html">Projects</a>
+        <a href="internship.html">Internship</a>
+        <a href="community.html">Community</a>
+        <a href="activities.html">Activities</a>
       </div>
     </div>
-  </div>
-</header>
+  </nav>
 
-<!-- selection -->
-<main class="wrap">
-  <div class="tile-grid">
-    <a href="cv.html" class="tile">
-      <div>
-        <div class="tile-title">CV</div>
-        <div class="tile-sub">學歷 · 技能 · 簡歷</div>
-      </div>
-      <span class="tile-arrow">→</span>
-    </a>
+  <main class="mag-container">
 
-    <a href="projects.html" class="tile">
-      <div>
-        <div class="tile-title">Projects</div>
-        <div class="tile-sub">程式與設計專案</div>
-      </div>
-      <span class="tile-arrow">→</span>
-    </a>
+    <div class="masthead-bar">
+      <span><strong>PORTFOLIO &amp; CV</strong> · ALICE LI</span>
+      <span>BSC IN COMPUTER SCIENCE · DATA MEDIA COMMUNICATION — HKBU</span>
+      <span>2026</span>
+    </div>
 
-    <a href="internship.html" class="tile">
+    <header class="cover-spread">
       <div>
-        <div class="tile-title">Internship</div>
-        <div class="tile-sub">實習經歷</div>
+        <div class="cover-issue-tag">PORTFOLIO &amp; CV · HKBU</div>
+        <h1 class="cover-headline">Li Man Yan (Alice)</h1>
+        <p class="cover-role">BSc in Computer Science · Data Media Communication — HKBU</p>
+        <p class="cover-role" style="color: var(--ink); margin-bottom: 20px;">
+          Interested in Data Analysis, Full-Stack Development, and EdTech. Experienced in machine learning modeling, interactive web apps, and STEAM education technology.
+        </p>
+        <div class="cover-actions">
+          <span class="btn-editorial-ghost"><strong>TEL:</strong> <a href="tel:+85262718514">+852 62718514</a></span>
+          <a href="mailto:lwxalice741@gmail.com" class="btn-editorial-ghost"><strong>EMAIL:</strong> lwxalice741@gmail.com</a>
+          <a href="cv.html" class="home-btn-primary">View Full CV →</a>
+          <a href="https://github.com/lialice741-prog" target="_blank" rel="noopener" class="btn-editorial-ghost">GitHub Profile ↗</a>
+        </div>
       </div>
-      <span class="tile-arrow">→</span>
-    </a>
 
-    <a href="community.html" class="tile">
-      <div>
-        <div class="tile-title">Community Service</div>
-        <div class="tile-sub">社區服務</div>
+      <div class="cover-visual-stack">
+        <div class="cover-backdrop-plate"></div>
+        <div class="cover-photo-frame">
+          <img src="photo_home.jpeg" alt="Alice Li">
+        </div>
+        <div class="cover-floating-stamp">
+          <span>HKBU</span>
+          <strong>CS · Data Media</strong>
+        </div>
       </div>
-      <span class="tile-arrow">→</span>
-    </a>
+    </header>
 
-    <a href="activities.html" class="tile">
-      <div>
-        <div class="tile-title">Extracurricular Activities</div>
-        <div class="tile-sub">課外活動</div>
+    <!-- 5-Card 3D Arc Stage -->
+    <section class="featured-3d-section" id="featuredStage" aria-label="Featured Projects & Internships">
+      <div class="stage-reveal" id="stageReveal"></div>
+      <div class="stage-rings"></div>
+
+      <div class="stage-top-bar">
+        <span class="stage-kicker">SELECTED HIGHLIGHTS · PROJECTS &amp; INTERNSHIPS (01–05)</span>
+        <div class="stage-top-links">
+          <a id="stageExtraLink" href="internship.html">All Internships →</a>
+          <a href="projects.html">All Projects →</a>
+        </div>
       </div>
-      <span class="tile-arrow">→</span>
-    </a>
-  </div>
-</main>
+
+      <canvas id="projGl"></canvas>
+      <div class="stage-hit-layer" id="stageHitLayer" title="Drag to rotate or click card to open detail page"></div>
+
+      <div class="stage-count" id="stageCount">02</div>
+
+      <button class="stage-next-btn" id="stageNextBtn" aria-label="Next item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <div class="stage-bottom-meta">
+        <span class="stage-kind-pill" id="stageKind">INTERNSHIP</span>
+        <h2 class="stage-project-title">
+          <a id="stageTitleLink" href="internship_1.html">DIGITAL ED INTERN</a>
+        </h2>
+        <div class="stage-sub-bar">
+          <span id="stageSummary">Digital Education Support Intern · AI Chatbot, STEAM Week &amp; GBA AI Tour</span>
+          <a class="stage-detail-cta" id="stageDetailCta" href="internship_1.html">Detail Page →</a>
+        </div>
+      </div>
+
+      <button class="stage-auto-btn" id="stageAutoBtn" aria-pressed="true">
+        <span class="stage-auto-ring" id="stageAutoIcon">❚❚</span>
+        <span>AUTOPLAY</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    const progressBar = document.getElementById('magProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const ITEMS = [
+      {
+        no: '01',
+        kind: 'PROJECT',
+        cardName: 'TRAFFIC\nML',
+        displayTitle: 'TRAFFIC PREDICTION',
+        badge: '0.98 RECALL',
+        summary: 'Compared SVM & Random Forest on HK tunnel data with SHAP & LSTM audit',
+        tags: ['Python', 'Scikit-learn', 'SHAP'],
+        color: '#CBE7F8',
+        detailUrl: 'projects.html',
+        extraLabel: 'GitHub Code ↗',
+        //extraUrl: 'https://github.com/lialice741-prog',
+        external: true
+      },
+      {
+        no: '02',
+        kind: 'INTERNSHIP',
+        cardName: 'DIGITAL ED\nINTERN',
+        displayTitle: 'DIGITAL ED INTERN',
+        badge: 'EDTECH · STEAM',
+        summary: 'Digital Education Support Intern · AI Chatbot, STEAM Week & GBA AI Tour',
+        tags: ['AI Chatbot', 'STEAM', 'EdTech'],
+        color: '#C5E8F5',
+        detailUrl: 'internship_1.html',
+        extraLabel: 'All Internships →',
+        extraUrl: 'internship.html',
+        external: false
+      },
+      {
+        no: '03',
+        kind: 'PROJECT',
+        cardName: 'LIBRARY\nSYSTEM',
+        displayTitle: 'LIBRARY SYSTEM',
+        badge: 'JWT · CRUD',
+        summary: 'Full-stack web app with JWT auth, role control & admin CRUD panel',
+        tags: ['Vue.js', 'Express', 'MongoDB'],
+        color: '#D4ECFC',
+        detailUrl: 'projects.html',
+        extraLabel: 'GitHub Code ↗',
+        extraUrl: 'https://github.com/lialice741-prog',
+        external: true
+      },
+      {
+        no: '04',
+        kind: 'INTERNSHIP',
+        cardName: 'POLICE\nINTERN',
+        displayTitle: 'POLICE INTERN',
+        badge: '300+ · +56%',
+        summary: 'PMP Summer Intern · Community outreach events, SPC & +56% recruitment',
+        tags: ['Outreach', 'Events', 'SPC'],
+        color: '#BDDFF7',
+        detailUrl: 'internship_2.html',
+        extraLabel: 'All Internships →',
+        extraUrl: 'internship.html',
+        external: false
+      },
+      {
+        no: '05',
+        kind: 'PROJECT',
+        cardName: 'KIDPAINT2\nCANVAS',
+        displayTitle: 'KIDPAINT2 APP',
+        badge: 'TCP / UDP',
+        summary: 'Peer-to-peer multi-user drawing app with JavaFX & real-time sync',
+        tags: ['Java', 'JavaFX', 'TCP/UDP'],
+        color: '#DCEFF9',
+        detailUrl: 'projects.html',
+        extraLabel: 'GitHub Code ↗',
+        //extraUrl: 'https://github.com/lialice741-prog',
+        external: true
+      }
+    ];
+
+    const stageEl = document.getElementById('featuredStage');
+    const canvas = document.getElementById('projGl');
+    const hitLayer = document.getElementById('stageHitLayer');
+    const revealEl = document.getElementById('stageReveal');
+    const countEl = document.getElementById('stageCount');
+    const kindEl = document.getElementById('stageKind');
+    const titleLinkEl = document.getElementById('stageTitleLink');
+    const summaryEl = document.getElementById('stageSummary');
+    const detailCtaEl = document.getElementById('stageDetailCta');
+    const extraLinkEl = document.getElementById('stageExtraLink');
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
+    keyLight.position.set(-0.6, 0.9, 1.4);
+    scene.add(keyLight);
+
+    const camera = new THREE.PerspectiveCamera(40, 1, 10, 8000);
+
+    const BH = 1.56;
+    const DEPTH = 0.26;
+    const planeGeo = new THREE.PlaneGeometry(1, BH, 12, 20);
+    planeGeo.translate(0, 0, DEPTH / 2);
+
+    const backGeo = new THREE.PlaneGeometry(1, BH, 12, 20);
+    backGeo.rotateY(Math.PI);
+    backGeo.translate(0, 0, -DEPTH / 2);
+
+    const sideGeo = new THREE.BoxGeometry(0.995, BH * 0.995, DEPTH);
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function createCardTexture(item) {
+      const W = 520;
+      const H = Math.round(W * BH);
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.38, item.color);
+      grad.addColorStop(1, '#87CEEB');
+      ctx.fillStyle = grad;
+      roundRect(ctx, 8, 8, W - 16, H - 16, 28);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(30, 26, 32, 0.14)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#4A90C2';
+      ctx.font = '700 17px "DM Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`ALICE LI · ${item.kind} ${item.no}`, W / 2, 54);
+
+      ctx.fillStyle = '#1e1a20';
+      ctx.font = '400 44px "Archivo Black", sans-serif';
+      const lines = item.cardName.split('\n');
+      lines.forEach((line, i) => {
+        ctx.fillText(line, W / 2, 108 + i * 48);
+      });
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      roundRect(ctx, 48, 222, W - 96, 340, 20);
+      ctx.fill();
+
+      ctx.fillStyle = '#4A90C2';
+      ctx.font = '500 18px "DM Mono", monospace';
+      ctx.fillText(item.badge, W / 2, 268);
+
+      const barH = [90, 145, 115, 175, 130];
+      barH.forEach((bh, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? '#4A90C2' : '#87CEEB';
+        roundRect(ctx, 112 + idx * 62, 472 - bh, 40, bh, 8);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#1e1a20';
+      ctx.font = '700 20px "Space Grotesk", sans-serif';
+      ctx.fillText(item.tags.join(' · '), W / 2, 528);
+
+      ctx.fillStyle = '#1e1a20';
+      ctx.font = '500 18px "DM Mono", monospace';
+      ctx.fillText('CLICK TO OPEN DETAIL', W / 2, H - 72);
+      ctx.font = '700 20px "Space Grotesk", sans-serif';
+      ctx.fillText('HKBU PORTFOLIO', W / 2, H - 40);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    const textures = ITEMS.map(createCardTexture);
+    const meshes = ITEMS.map((item, i) => {
+      const mat = new THREE.MeshPhysicalMaterial({
+        map: textures[i],
+        roughness: 0.42,
+        metalness: 0,
+        clearcoat: 0.4,
+        clearcoatRoughness: 0.3,
+        transparent: true
+      });
+      const wallMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(item.color).lerp(new THREE.Color('#1e1a20'), 0.14),
+        roughness: 0.7,
+        metalness: 0,
+        transparent: true
+      });
+      const hiddenMat = new THREE.MeshBasicMaterial({ visible: false });
+      const group = new THREE.Group();
+      const fMesh = new THREE.Mesh(planeGeo, mat);
+      const bMesh = new THREE.Mesh(backGeo, mat);
+      const sMesh = new THREE.Mesh(sideGeo, [wallMat, wallMat, wallMat, wallMat, hiddenMat, hiddenMat]);
+      group.add(fMesh, bMesh, sMesh);
+      group.userData = { index: i, hitMesh: fMesh };
+      scene.add(group);
+      return { group, mat, wallMat, hitMesh: fMesh };
+    });
+
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+
+    let targetIdx = 1;
+    let currentPos = 1;
+    let autoplay = true;
+    let lastInteract = performance.now();
+    let revealAnim = null;
+
+    function syncItemMeta(idx) {
+      const p = ITEMS[idx];
+      countEl.textContent = p.no;
+      kindEl.textContent = p.kind;
+      titleLinkEl.textContent = p.displayTitle;
+      titleLinkEl.href = p.detailUrl;
+      detailCtaEl.href = p.detailUrl;
+      summaryEl.textContent = p.summary;
+      extraLinkEl.textContent = p.extraLabel;
+      extraLinkEl.href = p.extraUrl;
+      if (p.external) {
+        extraLinkEl.setAttribute('target', '_blank');
+        extraLinkEl.setAttribute('rel', 'noopener');
+      } else {
+        extraLinkEl.removeAttribute('target');
+        extraLinkEl.removeAttribute('rel');
+      }
+    }
+    syncItemMeta(1);
+
+    function triggerColorCircle(newColor, cx, cy) {
+      const w = stageEl.clientWidth;
+      const h = stageEl.clientHeight;
+      const corners = [[0, 0], [w, 0], [0, h], [w, h]];
+      const maxR = 1.45 * Math.max(...corners.map(([x, y]) => Math.hypot(x - cx, y - cy)));
+      revealEl.style.setProperty('--rv', newColor);
+      revealAnim = { start: performance.now(), dur: 440, color: newColor, cx, cy, maxR };
+    }
+
+    function selectItem(nextIdx) {
+      const len = ITEMS.length;
+      const normalized = ((nextIdx % len) + len) % len;
+      const prev = ((Math.round(targetIdx) % len) + len) % len;
+      targetIdx = normalized;
+      lastInteract = performance.now();
+      if (prev !== normalized) {
+        syncItemMeta(normalized);
+        triggerColorCircle(ITEMS[normalized].color, stageEl.clientWidth / 2, stageEl.clientHeight * 0.44);
+      }
+    }
+
+    document.getElementById('stageNextBtn').addEventListener('click', () => selectItem(targetIdx + 1));
+
+    const autoBtn = document.getElementById('stageAutoBtn');
+    const autoIcon = document.getElementById('stageAutoIcon');
+    autoBtn.addEventListener('click', () => {
+      autoplay = !autoplay;
+      autoBtn.setAttribute('aria-pressed', String(autoplay));
+      autoIcon.textContent = autoplay ? '❚❚' : '▶';
+      lastInteract = performance.now();
+    });
+
+    let dragState = null;
+    hitLayer.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragState = { x0: e.clientX, pos0: currentPos, moved: false };
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragState) return;
+      const dx = e.clientX - dragState.x0;
+      if (Math.abs(dx) > 6) {
+        dragState.moved = true;
+        hitLayer.classList.add('is-dragging');
+        currentPos = dragState.pos0 - dx / (stageEl.clientWidth * 0.24);
+        lastInteract = performance.now();
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!dragState) return;
+      hitLayer.classList.remove('is-dragging');
+      const len = ITEMS.length;
+      if (dragState.moved) {
+        const snapped = ((Math.round(currentPos) % len) + len) % len;
+        selectItem(snapped);
+      } else {
+        const rect = stageEl.getBoundingClientRect();
+        pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hits = raycaster.intersectObjects(meshes.map(m => m.hitMesh), false);
+        if (hits.length > 0) {
+          const clickedIdx = hits[0].object.parent.userData.index;
+          const activeIdx = ((Math.round(targetIdx) % len) + len) % len;
+          if (clickedIdx === activeIdx) {
+            window.location.href = ITEMS[clickedIdx].detailUrl;
+          } else {
+            selectItem(clickedIdx);
+          }
+        }
+      }
+      dragState = null;
+    });
+
+    function renderLoop(now) {
+      const vw = stageEl.clientWidth;
+      const vh = stageEl.clientHeight;
+      const pr = renderer.getPixelRatio();
+      const len = ITEMS.length;
+
+      if (canvas.width !== Math.round(vw * pr) || canvas.height !== Math.round(vh * pr)) {
+        renderer.setSize(vw, vh, false);
+        const D = 1400;
+        camera.position.set(0, 0, D);
+        camera.fov = (2 * Math.atan((vh / 2) / D)) * 180 / Math.PI;
+        camera.aspect = vw / Math.max(1, vh);
+        camera.updateProjectionMatrix();
+      }
+
+      if (autoplay && !dragState && now - lastInteract > 3400) {
+        selectItem(targetIdx + 1);
+      }
+
+      let diff = targetIdx - currentPos;
+      while (diff > len / 2) diff -= len;
+      while (diff < -len / 2) diff += len;
+      currentPos += diff * 0.14;
+
+      if (revealAnim) {
+        const t = Math.min(1, (now - revealAnim.start) / revealAnim.dur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const r = revealAnim.maxR * ease;
+        const f = Math.max(50, 0.32 * r);
+        const mask = `radial-gradient(circle at ${revealAnim.cx}px ${revealAnim.cy}px, #000 ${Math.max(0, r - f)}px, transparent ${r}px)`;
+        revealEl.style.maskImage = mask;
+        revealEl.style.webkitMaskImage = mask;
+        if (t >= 1) {
+          stageEl.style.setProperty('--stage-bg', revealAnim.color);
+          revealEl.style.setProperty('--rv', 'transparent');
+          revealEl.style.maskImage = '';
+          revealEl.style.webkitMaskImage = '';
+          revealAnim = null;
+        }
+      }
+
+      const wrappedPos = ((currentPos % len) + len) % len;
+      meshes.forEach((m, i) => {
+        let offset = i - wrappedPos;
+        while (offset > len / 2) offset -= len;
+        while (offset < -len / 2) offset += len;
+
+        const absOff = Math.abs(offset);
+        const sign = offset < 0 ? -1 : 1;
+        const spreadX = Math.min(vw * 0.24, 290);
+        const xPx = sign * Math.pow(absOff, 0.85) * spreadX;
+        const yPx = -absOff * 20 + Math.sin(now / 1500 + i) * 5 - vh * 0.03;
+        const cardH = Math.max(190, (350 - absOff * 68) * Math.min(1, vh / 720));
+        const scale = cardH / BH;
+
+        m.group.position.set(xPx, -yPx, -absOff * 110);
+        m.group.scale.set(scale, scale, scale);
+        m.group.rotation.order = 'YXZ';
+        m.group.rotation.y = -sign * absOff * 0.32;
+        m.group.rotation.z = -sign * absOff * 0.05;
+
+        const op = Math.max(0.18, 1 - absOff * 0.25);
+        m.mat.opacity = op;
+        m.wallMat.opacity = op;
+      });
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(renderLoop);
+    }
+
+    requestAnimationFrame(renderLoop);
+  </script>
 
 </body>
 </html>
