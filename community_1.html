@@ -6,57 +6,148 @@
   <title>Principal Chan Tutorial — Alice Li</title>
   <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .detail-author-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 20px;
+      margin: 24px 0 28px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+    .author-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-mini-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--sky-mid);
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .author-name span {
+      font-weight: 500;
+      color: var(--sky-deep);
+      font-size: 14px;
+      margin-left: 6px;
+    }
+    .author-sub {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .author-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .author-contact a {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .author-contact a:hover {
+      color: var(--sky-deep);
+    }
+  </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap header-flex">
-    <img src="photo_home.jpeg" alt="Alice Li" class="avatar">
-    <div class="header-info">
-      <h1>Li Man Yan</h1>
-      <p class="nickname">Nick name: Alice</p>
-      <p class="role">Computer Science · Data Media Communication — HKBU</p>
-      <div class="contact-row">
-        <span><strong>TEL:</strong> +852 62718514</span>
+  <div class="mag-progress" id="magProgress"></div>
+
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">Alice <span>Li</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="cv.html">CV</a>
+        <a href="projects.html">Projects</a>
+        <a href="internship.html">Internship</a>
+        <a href="community.html" class="active">Community</a>
+        <a href="activities.html">Activities</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mag-container">
+
+    <div class="masthead-bar">
+      <span><strong>COMMUNITY CASE · 01</strong> · SERVICE REPORT</span>
+      <span>PRINCIPAL CHAN FREE TUTORIAL WORLD</span>
+      <span>2025</span>
+    </div>
+
+    <div class="detail-author-strip">
+      <div class="author-left">
+        <img src="photo_home.jpeg" alt="Alice Li" class="author-mini-avatar" loading="lazy">
+        <div>
+          <div class="author-name">Li Man Yan <span>(Alice)</span></div>
+          <div class="author-sub">Computer Science · Data Media Communication — HKBU</div>
+        </div>
+      </div>
+      <div class="author-contact">
+        <span><strong>TEL:</strong> <a href="tel:+85262718514">+852 62718514</a></span>
         <span><strong>EMAIL:</strong> <a href="mailto:lwxalice741@gmail.com">lwxalice741@gmail.com</a></span>
       </div>
     </div>
-  </div>
-</header>
 
-<main class="wrap">
-
-  <div class="detail-header">
-    <h2>Principal Chan Free Tutorial World — Volunteer Teacher</h2>
-    <p class="detail-org">Tutoring · Youth Education</p>
-    <p class="detail-date">Feb 2025 – Jun 2025</p>
-    <div class="tag-row" style="margin-top:14px;">
-      <span class="tag">Teaching</span>
-      <span class="tag">Mentoring</span>
+    <div class="detail-header">
+      <h2>Principal Chan Free Tutorial World — Volunteer Teacher</h2>
+      <p class="detail-org">Tutoring · Youth Education</p>
+      <p class="detail-date">Feb 2025 – Jun 2025</p>
+      <div class="tag-row" style="margin-top:14px;">
+        <span class="tag">Teaching</span>
+        <span class="tag">Mentoring</span>
+      </div>
     </div>
-  </div>
 
-  <section class="detail-section">
-    <h3>Overview</h3>
-    <p>I volunteered as a tutor at Principal Chan Free Tutorial World, a Hong Kong charity providing free tutoring to underprivileged students. My role focused on academic support and personalized guidance, helping students build confidence in their studies.</p>
-  </section>
+    <section class="detail-section">
+      <h3>Overview</h3>
+      <p>I volunteered as a tutor at Principal Chan Free Tutorial World, a Hong Kong charity providing free tutoring to underprivileged students. My role focused on academic support and personalized guidance, helping students build confidence in their studies.</p>
+    </section>
 
-  <section class="detail-section">
-    <h3>What I Did</h3>
-    <ul>
-      <li>Monitored and supported students' learning processes, providing personalized guidance.</li>
-      <li>Reinforced learning progress and answered inquiries promptly.</li>
-      <li>Adapted teaching approaches to different students' learning pace and needs.</li>
-    </ul>
-  </section>
+    <section class="detail-section">
+      <h3>What I Did</h3>
+      <ul>
+        <li>Monitored and supported students' learning processes, providing personalized guidance.</li>
+        <li>Reinforced learning progress and answered inquiries promptly.</li>
+        <li>Adapted teaching approaches to different students' learning pace and needs.</li>
+      </ul>
+    </section>
 
-  <section class="detail-section">
-    <h3>Outcome</h3>
-    <p>Students showed improved engagement and academic confidence. I further developed my communication and adaptive teaching skills — learning to explain concepts in multiple ways until they click.</p>
-  </section>
+    <section class="detail-section">
+      <h3>Outcome</h3>
+      <p>Students showed improved engagement and academic confidence. I further developed my communication and adaptive teaching skills — learning to explain concepts in multiple ways until they click.</p>
+    </section>
 
-  <a href="community.html" class="back-link">← Back to Community Service</a>
-</main>
+    <a href="community.html" class="back-link">← Back to Community Service</a>
+  </main>
+
+  <script>
+    const progressBar = document.getElementById('magProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+  </script>
 
 </body>
 </html>
